@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Ayurvedic Diet Planner</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Segoe UI',sans-serif;
+}
+
+
+
+.video-bg{
+position:fixed;
+top:0;
+left:0;
+width:100%;
+height:100%;
+object-fit:cover;
+z-index:-3;
+}
+
+
+
+.overlay{
+position:fixed;
+top:0;
+left:0;
+width:100%;
+height:100%;
+background:linear-gradient(270deg,#0f2027,#203a43,#2c5364);
+background-size:600% 600%;
+animation:gradientMove 12s ease infinite;
+opacity:0.6;
+z-index:-2;
+}
+
+@keyframes gradientMove{
+0%{background-position:0% 50%;}
+50%{background-position:100% 50%;}
+100%{background-position:0% 50%;}
+}
+
+
+
+.leaf{
+position:fixed;
+font-size:30px;
+animation:float 12s linear infinite;
+z-index:-1;
+}
+
+@keyframes float{
+0%{
+transform:translateY(-10vh) rotate(0deg);
+opacity:0;
+}
+20%{
+opacity:1;
+}
+100%{
+transform:translateY(110vh) rotate(360deg);
+opacity:0;
+}
+}
+
+
+
+header{
+text-align:center;
+font-size:36px;
+color:white;
+padding:30px;
+font-weight:bold;
+}
+
+.container{
+width:380px;
+margin:40px auto;
+padding:30px;
+border-radius:15px;
+background:rgba(255,255,255,0.15);
+backdrop-filter:blur(12px);
+box-shadow:0 10px 30px rgba(0,0,0,0.5);
+color:white;
+}
+
+
+
+input,select{
+width:100%;
+padding:12px;
+margin:10px 0;
+border-radius:8px;
+border:none;
+}
+
+
+
+button{
+background:#00c853;
+color:white;
+border:none;
+padding:12px 25px;
+font-size:16px;
+border-radius:8px;
+cursor:pointer;
+transition:0.3s;
+}
+
+button:hover{
+transform:scale(1.1);
+box-shadow:0 5px 20px rgba(0,255,150,0.8);
+}
+
+
+
+.popup{
+position:fixed;
+top:0;
+left:0;
+width:100%;
+height:100%;
+background:rgba(0,0,0,0.75);
+display:flex;
+align-items:center;
+justify-content:center;
+visibility:hidden;
+opacity:0;
+transition:0.4s;
+}
+
+.popup.show{
+visibility:visible;
+opacity:1;
+}
+
+.popup-content{
+background:rgba(255,255,255,0.15);
+backdrop-filter:blur(15px);
+padding:30px;
+border-radius:15px;
+width:420px;
+color:white;
+transform:scale(0.7);
+transition:0.4s;
+}
+
+.popup.show .popup-content{
+transform:scale(1);
+}
+
+.close{
+float:right;
+font-size:28px;
+cursor:pointer;
+}
+
+
+
+.card{
+background:rgba(255,255,255,0.2);
+padding:15px;
+margin:10px 0;
+border-radius:10px;
+text-align:left;
+}
+
+.card h4{
+color:#00ffcc;
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- VIDEO BACKGROUND -->
+
+<video autoplay muted loop class="video-bg">
+<source src="https://cdn.coverr.co/videos/coverr-fresh-fruits-and-vegetables-1574/1080p.mp4" type="video/mp4">
+</video>
+
+<div class="overlay"></div>
+
+<!-- FLOATING LEAVES -->
+
+<div class="leaf" style="left:10%">🍃</div>
+<div class="leaf" style="left:30%; animation-delay:3s">🌿</div>
+<div class="leaf" style="left:50%; animation-delay:6s">🍃</div>
+<div class="leaf" style="left:70%; animation-delay:2s">🌿</div>
+<div class="leaf" style="left:90%; animation-delay:5s">🍃</div>
+
+<header>
+🌿 Ayurvedic Diet Planner
+</header>
+
+<div class="container">
+
+<h2>Patient Details</h2>
+
+<input type="text" id="name" placeholder="Enter Name">
+
+<input type="number" id="age" placeholder="Enter Age">
+
+<input type="number" id="weight" placeholder="Enter Weight (kg)">
+
+<input type="number" id="height" placeholder="Enter Height (cm)">
+
+<select id="dosha">
+<option>Vata</option>
+<option>Pitta</option>
+<option>Kapha</option>
+</select>
+
+<button onclick="generateDiet()">Generate Diet Plan</button>
+
+</div>
+
+<div class="popup" id="resultPopup">
+
+<div class="popup-content">
+
+<span class="close" onclick="closePopup()">×</span>
+
+<h2>Personalized Diet Plan</h2>
+
+<div id="result"></div>
+
+</div>
+
+</div>
+
+<script>
+
+function generateDiet(){
+
+let name=document.getElementById("name").value;
+let age=document.getElementById("age").value;
+let weight=document.getElementById("weight").value;
+let height=document.getElementById("height").value;
+let dosha=document.getElementById("dosha").value;
+
+let bmi=(weight/((height/100)*(height/100))).toFixed(2);
+
+let breakfast="", lunch="", dinner="";
+
+if(dosha==="Vata"){
+breakfast="Warm milk, almonds, oats";
+lunch="Rice, dal, vegetables, ghee";
+dinner="Soup, chapati, fruits";
+}
+else if(dosha==="Pitta"){
+breakfast="Fruit bowl, coconut water";
+lunch="Rice, cucumber salad, leafy vegetables";
+dinner="Vegetable khichdi, buttermilk";
+}
+else{
+breakfast="Herbal tea, fruits";
+lunch="Barley, vegetable curry";
+dinner="Light soup, steamed vegetables";
+}
+
+document.getElementById("result").innerHTML=
+
+"<div class='card'><h4>Patient</h4>Name: "+name+"<br>Age: "+age+"</div>"+
+"<div class='card'><h4>BMI</h4>"+bmi+"</div>"+
+"<div class='card'><h4>Dosha</h4>"+dosha+"</div>"+
+"<div class='card'><h4>Breakfast</h4>"+breakfast+"</div>"+
+"<div class='card'><h4>Lunch</h4>"+lunch+"</div>"+
+"<div class='card'><h4>Dinner</h4>"+dinner+"</div>";
+
+document.getElementById("resultPopup").classList.add("show");
+
+}
+
+function closePopup(){
+document.getElementById("resultPopup").classList.remove("show");
+}
+
+</script>
+
+</body>
+</html>
